@@ -97,3 +97,5 @@ cmake --build ../build-container-drop-logger
 ## License
 
 MIT; see `LICENSE`. Native reference witnesses are credited in `THIRD_PARTY_NOTICES.md`.
+
+The 1.0.0 release retains the existing container-drop logging features. Download its DLL and verify the SHA-256 published on the same release.

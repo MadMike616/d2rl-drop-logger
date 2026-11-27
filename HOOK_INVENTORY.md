@@ -7,7 +7,7 @@
 | Plugin name | Drop Logger |
 | Plugin ID | container-drop-logger |
 | Release version | Unreleased 1.0.1 |
-| Inventory updated | 2026-11-14 |
+| Inventory updated | 2026-11-27 |
 | Source revision | 1.0.1 source update on `main` |
 | D2R build(s) audited | 3.4.95032 with D2RLoader 1.3.1-beta |
 | D2RLoader SDK / Plugin ABI | PluginSDK 0.4.0 / Plugin ABI 4 |
@@ -41,3 +41,5 @@ The object dispatcher hook and byte guards match 1.0.0. The SDK monster-death li
 The 0.0.13 standalone test loaded only Drop Logger in an unmodded offline game. It recorded two container openings, three container drops, three monster deaths, and two confirmed monster drops. All five item records included `item_area_id`, all scan windows completed, and zero records were lost.
 
 On 2026-11-14, an offline 1.0.1 run with Grail On! 1.2.2 and Random Treasure Drop 0.1.43 loaded captured 15 confirmed drops across 30 deaths. All scan windows completed and zero records were lost. The run exercised the Treasure Class helper and SDK death listener. No containers were opened. Random Treasure Drop's bonus item generation uses a separate path and can produce uncertain ground-item observations.
+
+2026-11-27 release packaging/documentation review: no hook-site changes; the published DLL is unchanged.
