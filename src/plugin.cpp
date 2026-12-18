@@ -1,3 +1,4 @@
+#include "release_version.h"
 #include <D2RLPlugin/api.h>
 #include "drop_logger_breadcrumbs.h"
 #include "native_witnesses.hpp"
@@ -28,7 +29,7 @@ namespace {
 constexpr D2RL::PluginInfo Info{
     .infoSize = D2RL::PluginInfoSize, .abiVersion = D2RL_PLUGIN_ABI_VERSION,
     .id = DropLogger::PluginId, .name = "Drop Logger",
-    .version = "1.0.1", .author = "MadMike",
+    .version = PLUGIN_VERSION, .author = "MadMike",
     .description = "Read-only observation of container openings, monster deaths, and ground items.",
     .flags = D2RL::PluginFlags::Server | D2RL::PluginFlags::NativeHooks,
 };

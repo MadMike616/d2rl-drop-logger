@@ -1,6 +1,6 @@
 # Drop Logger
 
-D2RLoader plugin by MadMike. This branch contains the 1.0.1 source.
+D2RLoader plugin by MadMike. Current release: **1.0.2**, built with **PluginSDK 0.5.0 / Plugin ABI 5** for D2RLoader 1.4.1 on Windows x64.
 
 Records container openings, monster deaths, and observed ground items during offline play. Use the logs to reproduce loot tests, compare runs, or correlate another plugin's diagnostic messages with in-game events.
 
@@ -8,7 +8,7 @@ Records container openings, monster deaths, and observed ground items during off
 
 Get `d2rl-container-drop-logger.dll` from [GitHub Releases](https://github.com/MadMike616/d2rl-drop-logger/releases) or build it from source. Copy it to `d2rloader/plugins` under your mod or the game directory while D2RLoader is closed. Start D2RLoader and join an offline game. No TOML configuration is required.
 
-Tested with D2RLoader 1.3.1-beta and Diablo II: Resurrected 3.4.95032 on Windows x64. The DLL uses Plugin ABI 4. Each native capture feature checks the code and data layout it needs at startup.
+Historical 1.0.1 testing used D2RLoader 1.3.1-beta and Diablo II: Resurrected 3.4.95032. Version 1.0.2 targets D2RLoader 1.4.1 / ABI 5; new in-game migration validation is pending. Each native capture feature checks the code and data layout it needs at startup.
 
 ## Output
 
@@ -85,17 +85,12 @@ Send `BreadcrumbKind::IdentifyTestPlugin` with your version once per session to 
 
 ## Build from source
 
-Requires Windows x64, MSVC, Windows SDK, CMake 3.29 or later, and official PluginSDK 0.4.0 / Plugin ABI 4 (commit `03a5af9e0feb3f95f95e148e330e01f6635950df`). The default SDK path is the adjacent `PluginSDK/SDK-0.4.0`; set `D2RL_SDK_ROOT` for a different location.
-
-From a Visual Studio x64 Developer Command Prompt:
-
-```text
-cmake -S . -B ../build-container-drop-logger -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Release
-cmake --build ../build-container-drop-logger
-```
+See [BUILD.md](BUILD.md) for portable CMake Release builds, the pinned redistributed SDK and complete source/runtime packages.
 
 ## License
 
 MIT; see `LICENSE`. Native reference witnesses are credited in `THIRD_PARTY_NOTICES.md`.
 
-The 1.0.0 release retains the existing container-drop logging features. Download its DLL and verify the SHA-256 published on the same release.
+Version 1.0.2 retains the observation schema and native guards. Native capture can fail closed when another plugin patches a witnessed entry; the SDK death listener and breadcrumbs remain available. No game data or saves are edited.
+
+If you redistribute this plugin or a modified version, credit to **MadMike** in your README or release description is appreciated. This credit is optional under the MIT License and is not an additional license condition. MIT's copyright and license notice requirements still apply.

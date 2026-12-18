@@ -1,3 +1,4 @@
+#include "release_version.h"
 #include <windows.h>
 #include <D2RLPlugin/resource.h>
 #include <D2RLPlugin/version.h>
@@ -5,8 +6,8 @@
 D2RL_PLUGIN_MANIFEST_RESOURCE_ID RCDATA { D2RL_PLUGIN_RESOURCE_DWORD(D2RL_PLUGIN_ABI_VERSION) }
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 1,0,1,0
- PRODUCTVERSION 1,0,1,0
+ FILEVERSION PLUGIN_VERSION_RESOURCE
+ PRODUCTVERSION PLUGIN_VERSION_RESOURCE
  FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
  FILEFLAGS 0
  FILEOS VOS_NT_WINDOWS32
@@ -18,9 +19,9 @@ BEGIN
   BEGIN
    VALUE "CompanyName", "MadMike\0"
    VALUE "FileDescription", "Drop Logger\0"
-   VALUE "FileVersion", "1.0.1\0"
+   VALUE "FileVersion", PLUGIN_VERSION
    VALUE "ProductName", "Drop Logger\0"
-   VALUE "ProductVersion", "1.0.1\0"
+   VALUE "ProductVersion", PLUGIN_VERSION
    VALUE "OriginalFilename", "d2rl-container-drop-logger.dll\0"
    VALUE "LegalCopyright", "Copyright (c) 2026 MadMike\0"
   END
@@ -30,3 +31,5 @@ BEGIN
   VALUE "Translation", 0x0409, 1200
  END
 END
+
+D2RL_PLUGIN_CONFIG_RESOURCE_ID RCDATA "../config/container-drop-logger.toml"

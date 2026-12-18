@@ -1,0 +1,3 @@
+
+/third_party/PluginSDK/** -text
+HOOK_INVENTORY_TEMPLATE.md export-ignore

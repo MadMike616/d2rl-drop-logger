@@ -1,0 +1,6 @@
+
+HOOK_INVENTORY_TEMPLATE.md
+__pycache__/
+*.obj
+*.dll
+*.pdb
